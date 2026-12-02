@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Your personal daily dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My Daily Dashboard</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e6ebf2;--accent:#5267e8;--accent2:#15a88a;--soft:#eef0ff;--shadow:0 10px 30px #24345b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:900px;margin:auto;padding:env(safe-area-inset-top) 16px calc(94px + env(safe-area-inset-bottom))}
+header{padding:22px 2px 14px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:20px;letter-spacing:-.6px}.brand span{color:var(--accent)}.date{font-size:12px;color:var(--muted);margin-top:2px}.avatar{border:0;border-radius:14px;background:#e9edff;color:var(--accent);width:42px;height:42px;font-weight:800}
+.hero{background:linear-gradient(125deg,#4e5ee5,#7a65dc 58%,#28b99b);color:white;border-radius:24px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff18;right:-55px;top:-80px}.eyebrow{text-transform:uppercase;font-size:10px;letter-spacing:1.5px;font-weight:800;opacity:.8}.hero h1{font-size:26px;line-height:1.15;margin:8px 0}.hero p{margin:0;opacity:.88;font-size:13px}.hero .hero-row{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:1}.pill{display:inline-flex;border-radius:99px;background:#ffffff24;padding:6px 10px;font-size:11px;font-weight:700;margin-top:16px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.small-link{border:0;background:none;color:var(--accent);font-weight:750;font-size:12px;padding:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);overflow:hidden}.tile{min-height:136px;position:relative;display:flex;align-items:end;padding:13px;color:white;background:linear-gradient(145deg,#273c67,#849ac0)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#101827b8)}.tile strong,.tile small{position:relative;z-index:1;display:block}.tile small{opacity:.85;font-size:11px}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.card{padding:15px}.calendar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-top strong{font-size:15px}.icon-btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 11px;color:var(--ink)}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}.week span{font-size:10px;color:var(--muted);padding:5px 0}.day{border:0;background:transparent;border-radius:10px;min-height:36px;color:var(--ink);font-size:12px}.day.today{background:var(--accent);color:#fff;font-weight:800}.day.muted{color:#b6bfce}.day.selected{outline:2px solid var(--accent);outline-offset:-2px}
+.news-row{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.news-row:last-child{border:0}.source-dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-size:11px;font-weight:850;flex-shrink:0}.news-row strong{display:block;font-size:13px}.news-row small{color:var(--muted);font-size:11px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.nav-inner{width:min(900px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav-btn{border:0;background:none;color:#8290a5;border-radius:13px;padding:7px 2px;font-size:10px;font-weight:700}.nav-btn .ico{font-size:19px;display:block;margin-bottom:2px}.nav-btn.active{background:var(--soft);color:var(--accent)}
+.ad-slot{margin:18px 0 0;border:1px dashed #b8c2d5;border-radius:13px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;color:#8793a8;font-size:11px;background:#f9faff}
+.view{display:none}.view.active{display:block}.view-title{font-size:24px;margin:10px 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.action{border:0;border-radius:12px;background:var(--accent);color:white;padding:10px 14px;font-weight:750;font-size:12px}.action.secondary{background:var(--soft);color:var(--accent)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.category-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chip{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:var(--panel);font-size:11px;color:var(--ink)}.chip.active{background:var(--soft);border-color:#cbd0ff;color:var(--accent);font-weight:800}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.photo{position:relative;aspect-ratio:1;border-radius:15px;overflow:hidden;background:#e5eaf3}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;right:7px;top:7px;border:0;border-radius:99px;background:#101827bb;color:white;width:27px;height:27px}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:15px}.setting strong{font-size:13px;display:block}.setting small{font-size:11px;color:var(--muted)}.setting input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+label.file{display:inline-block}.notice{padding:12px;border-radius:13px;background:#fff8e8;color:#8a6416;font-size:12px;margin:12px 0}.hidden{display:none!important}
+@media(min-width:650px){.grid,.photo-grid{grid-template-columns:repeat(3,1fr)}.tile{min-height:170px}.app{padding-left:24px;padding-right:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">MY DAILY <span>✦</span></div><div class="date" id="todayLabel">Your day at a glance</div></div><button class="avatar" onclick="showView('settings')">MD</button></header>
+
+<section id="home" class="view active">
+  <div class="hero"><div class="hero-row"><div><div class="eyebrow">Your personal dashboard</div><h1 id="greeting">Good day.</h1><p>A little inspiration, a clear schedule, and the news that matters.</p><div class="pill">☀ Morning refresh · 5:00 AM</div></div><div style="font-size:42px">✦</div></div></div>
+  <div class="section-head"><h2>Your image collection</h2><button class="small-link" onclick="showView('images')">Manage →</button></div>
+  <div id="homeImages" class="grid"><div class="card empty" style="grid-column:1/-1">Add your own photos in the Images tab to see them here.</div></div>
+  <div class="section-head"><h2>Monthly calendar</h2><button class="small-link" onclick="showView('calendar')">Open calendar →</button></div>
+  <div class="card"><div class="calendar-top"><strong id="miniMonth"></strong><span style="font-size:11px;color:var(--muted)">Monthly view</span></div><div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="days" id="miniDays"></div></div>
+  <div class="section-head"><h2>News desk</h2><button class="small-link" onclick="showView('news')">Sources →</button></div>
+  <div class="card" id="homeNews"></div>
+</section>
+
+<section id="images" class="view">
+  <h1 class="view-title">Your images</h1><p class="sub">Build a personal library and choose the categories you want on your dashboard.</p>
+  <div class="toolbar"><button class="action" onclick="addCategory()">＋ New category</button><label class="file"><input id="photoPicker" type="file" accept="image/*" multiple class="hidden"><span class="action secondary">＋ Add photos</span></label></div>
+  <div id="categoryChips" class="category-list"></div><div id="photoGrid" class="photo-grid"></div>
+  <div id="imageEmpty" class="card empty">No photos yet. Create a category, then add pictures from your phone.</div>
+</section>
+
+<section id="calendar" class="view">
+  <h1 class="view-title">Your calendar</h1><p class="sub">A full monthly view. Connect your phone calendars in a later setup step.</p>
+  <div class="card"><div class="calendar-top"><button class="icon-btn" onclick="changeMonth(-1)">‹</button><strong id="fullMonth"></strong><button class="icon-btn" onclick="changeMonth(1)">›</button></div><div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="days" id="fullDays"></div></div>
+  <div class="notice">Calendar connection is not active in this first prototype. The native Android version will request permission to read calendars already synced to your phone, including Google, Samsung and Outlook accounts.</div>
+</section>
+
+<section id="news" class="view">
+  <h1 class="view-title">News desk</h1><p class="sub">Choose the Canadian and US publishers you want to follow.</p>
+  <div class="card" id="newsSources"></div>
+  <div class="notice">These are source preferences only in this prototype. Live headlines and article links will be connected in the next development stage using publisher feeds or approved news APIs.</div>
+</section>
+
+<section id="settings" class="view">
+  <h1 class="view-title">Settings</h1><p class="sub">Make your dashboard feel like yours.</p>
+  <div class="card">
+    <div class="setting"><div><strong>Morning refresh</strong><small>Preferred refresh time</small></div><strong>5:00 AM</strong></div>
+    <div class="setting"><div><strong>Dashboard appearance</strong><small>Modern, clean and colourful</small></div><span>✓</span></div>
+    <div class="setting"><div><strong>Show image collection</strong><small>Display your selected categories</small></div><input type="checkbox" checked></div>
+    <div class="setting"><div><strong>Show monthly calendar</strong><small>Display the full month</small></div><input type="checkbox" checked></div>
+    <div class="setting"><div><strong>Show news desk</strong><small>Canada and USA</small></div><input type="checkbox" checked></div>
+  </div>
+  <div class="section-head"><h2>Future options</h2></div>
+  <div class="card"><div class="setting"><div><strong>More dashboard widgets</strong><small>Room for features you add later</small></div><span>＋</span></div><div class="setting"><div><strong>Advertising</strong><small>Reserved banner space; not active</small></div><span>○</span></div><div class="setting"><div><strong>Data and privacy</strong><small>Your prototype photos stay in this browser on this device</small></div><span>⌑</span></div></div>
+</section>
+
+<div class="ad-slot"><span>▱</span> Reserved space for a future advertisement</div>
+</div>
+<nav><div class="nav-inner">
+<button class="nav-btn active" data-view="home" onclick="showView('home')"><span class="ico">⌂</span>Home</button>
+<button class="nav-btn" data-view="images" onclick="showView('images')"><span class="ico">▧</span>Images</button>
+<button class="nav-btn" data-view="calendar" onclick="showView('calendar')"><span class="ico">▦</span>Calendar</button>
+<button class="nav-btn" data-view="news" onclick="showView('news')"><span class="ico">▤</span>News</button>
+<button class="nav-btn" data-view="settings" onclick="showView('settings')"><span class="ico">⚙</span>Settings</button>
+</div></nav>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date();let shownMonth=new Date(today.getFullYear(),today.getMonth(),1);let selectedCategory='All';
+let categories=JSON.parse(localStorage.getItem('mdd_categories')||'["Nature","Family","Travel","Cars"]');
+let photos=JSON.parse(localStorage.getItem('mdd_photos')||'[]');
+const sources=[
+ {region:'Canada',name:'CBC News',tag:'CBC',on:true},{region:'Canada',name:'CTV News',tag:'CTV',on:true},{region:'Canada',name:'Global News',tag:'GN',on:true},
+ {region:'USA',name:'Associated Press',tag:'AP',on:true},{region:'USA',name:'CNN',tag:'CNN',on:true},{region:'USA',name:'NBC News',tag:'NBC',on:true}
+];
+let enabled=JSON.parse(localStorage.getItem('mdd_sources')||'null')||sources.map(s=>s.name);
+function persist(){localStorage.setItem('mdd_categories',JSON.stringify(categories));localStorage.setItem('mdd_photos',JSON.stringify(photos));localStorage.setItem('mdd_sources',JSON.stringify(enabled))}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='images')renderImages();if(name==='news')renderNews();window.scrollTo(0,0)}
+function dateLabel(){ $('todayLabel').textContent=today.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('greeting').textContent=(today.getHours()<12?'Good morning.':today.getHours()<18?'Good afternoon.':'Good evening.')}
+function drawCalendar(target,month,mini=false){const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();let html='';for(let i=0;i<42;i++){let n=i-first+1,txt=n,cls='day';if(n<1){txt=prev+n;cls+=' muted'}else if(n>count){txt=n-count;cls+=' muted'}else if(y===today.getFullYear()&&m===today.getMonth()&&n===today.getDate())cls+=' today';html+=`<button class="${cls}" ${n<1||n>count?'disabled':''}>${txt}</button>`}$(target).innerHTML=html; if(mini)$('miniMonth').textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'});else $('fullMonth').textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+function changeMonth(delta){shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+delta,1);drawCalendar('fullDays',shownMonth)}
+function renderHome(){const selected=photos.filter(p=>categories.includes(p.category)).slice(0,4);$('homeImages').innerHTML=selected.length?selected.map(p=>`<div class="tile"><img src="${p.data}" alt=""><div><strong>${escapeHtml(p.category)}</strong><small>${escapeHtml(p.name)}</small></div></div>`).join(''):'<div class="card empty" style="grid-column:1/-1">Add your own photos in the Images tab to see them here.</div>';const active=sources.filter(s=>enabled.includes(s.name));$('homeNews').innerHTML=active.slice(0,4).map(s=>`<div class="news-row"><div class="source-dot">${s.tag}</div><div><strong>${s.name}</strong><small>${s.region} · Selected source</small></div></div>`).join('')||'<div class="empty">No news sources selected.</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addCategory(){const name=prompt('Name your new image category:');if(name&&name.trim()&&!categories.includes(name.trim())){categories.push(name.trim());persist();renderImages()}}
+function renderImages(){const chips=['All',...categories];$('categoryChips').innerHTML=chips.map(c=>`<button class="chip ${selectedCategory===c?'active':''}" onclick="selectedCategory='${c.replace(/'/g,"\\'")}';renderImages()">${escapeHtml(c)}</button>`).join('');const shown=photos.filter(p=>selectedCategory==='All'||p.category===selectedCategory);$('photoGrid').innerHTML=shown.map(p=>`<div class="photo"><img src="${p.data}" alt="${escapeHtml(p.name)}"><button onclick="removePhoto('${p.id}')" aria-label="Remove photo">×</button></div>`).join('');$('imageEmpty').classList.toggle('hidden',shown.length>0)}
+$('photoPicker').addEventListener('change',async e=>{const files=[...e.target.files];if(!files.length)return;let category=selectedCategory==='All'?categories[0]:selectedCategory;if(!category){alert('Please create a category first.');return}for(const file of files){if(!file.type.startsWith('image/'))continue;const data=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)});photos.push({id:Date.now().toString()+Math.random().toString(16).slice(2),name:file.name,category,data})}persist();renderImages();renderHome();e.target.value=''});
+function removePhoto(id){if(confirm('Remove this photo from your dashboard?')){photos=photos.filter(p=>p.id!==id);persist();renderImages();renderHome()}}
+function renderNews(){ $('newsSources').innerHTML=['Canada','USA'].map(region=>`<h3 style="font-size:14px;margin:3px 0 8px">${region}</h3>`+sources.filter(s=>s.region===region).map(s=>`<div class="setting"><div><strong>${s.name}</strong><small>${s.region} news source</small></div><input type="checkbox" ${enabled.includes(s.name)?'checked':''} onchange="toggleSource('${s.name}',this.checked)"></div>`).join('')).join('')}
+function toggleSource(name,on){enabled=on?[...enabled,name]:enabled.filter(n=>n!==name);persist();renderHome()}
+dateLabel();drawCalendar('miniDays',today,true);drawCalendar('fullDays',shownMonth);renderHome();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
